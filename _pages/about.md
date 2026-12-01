@@ -2,6 +2,7 @@
 layout: about
 title: About
 permalink: /
+og_title: Karim Wahba | Machine Learning MSc, Tübingen
 subtitle: Machine Learning MSc student, <a href="https://uni-tuebingen.de/">University of Tübingen</a>
 
 profile:
