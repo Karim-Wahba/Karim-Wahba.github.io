@@ -75,6 +75,13 @@ bundle exec al-folio upgrade overrides audit
 bundle exec al-folio upgrade overrides diff _includes/metadata.liquid
 ```
 
+The override also carries a fix the gem lacks: the schema.org block interpolated
+`site.description` into a JSON string unescaped. That value is a folded YAML scalar (`>`),
+so it ends in a newline, and a raw newline inside a JSON string made Google discard the
+entire JSON-LD block. It is piped through `strip` here. If you touch that block, re-validate
+with <https://search.google.com/test/rich-results> — nothing in the build warns about
+malformed JSON-LD.
+
 Prefer a `_config.yml` setting or front matter over a new override. Copying a 250-line gem
 file to change two lines is a real cost — only do it when the theme exposes no knob.
 
@@ -85,7 +92,8 @@ The gems are not installed in every environment. Two useful fallbacks:
 - Liquid output: `gem install --user-install liquid`, then parse `_includes/metadata.liquid`
   in strict mode and render it against `_config.yml` and the page's front matter. This
   catches syntax errors and shows the real tag lengths. Jekyll-only filters (`jsonify`,
-  `relative_url`) render empty under bare Liquid — do not read that as a bug.
+  `relative_url`) render empty under bare Liquid — do not read that as a bug, but you can
+  register stubs for them to parse the JSON-LD block and confirm it is valid JSON.
 - Anything already deployed: `curl` the live URL and grep the `<head>`. Faster than guessing
   whether a change shipped.
 
