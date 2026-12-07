@@ -135,14 +135,8 @@
         <div class="mw-stagewrap">
           <h3 class="mw-title" id="mwTitle"></h3>
           <div class="mw-stage" id="mwStage">
-            <div class="mw-layer" data-layer="1"><div class="mw-gridbox"><canvas id="mwGrid" aria-label="Score of every attention head"></canvas>
-              <div class="mw-yaxis"><span id="mwYmax"></span><span class="mw-axtitle">layer</span><span>1</span></div>
-              <div class="mw-xaxis"><span>1</span><span class="mw-axtitle">head</span><span id="mwXmax"></span></div>
-              <div class="mw-legend"><span>low</span><i></i><span>high score</span></div></div></div>
-            <div class="mw-layer" data-layer="2"><div class="mw-bwrap">
-              <svg id="mwCurve" viewBox="0 0 440 300" role="img" aria-label="Sorted head scores with the knee"></svg>
-              <figure class="mw-minibox"><div class="mw-minigrid"><canvas id="mwMini2" aria-label="Heads from (a)"></canvas></div><figcaption id="mwMini2Cap"></figcaption></figure>
-            </div></div>
+            <div class="mw-layer" data-layer="1"><canvas id="mwGrid" class="mw-scene" aria-label="One glass column per attention head, filled to its score"></canvas></div>
+            <div class="mw-layer" data-layer="2"><canvas id="mwSort" class="mw-scene" aria-label="The head columns sorted by score, with the knee"></canvas></div>
             <div class="mw-layer" data-layer="3"><div class="mw-cwrap">
               <figure class="mw-minibox"><div class="mw-minigrid" id="mwMini3Box"><canvas id="mwMini3" aria-label="Kept heads"></canvas></div><figcaption id="mwMini3Cap"></figcaption></figure>
               <div class="mw-filter" id="mwFilter"></div>
@@ -160,14 +154,47 @@
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">Look-ahead grounding</h2>
     <div class="content">
-      <p>Function words such as &ldquo;a&rdquo;, &ldquo;on&rdquo; or &ldquo;three&rdquo; carry no visual content of their own. Yet when a model writes one, WISH's map already highlights the object whose noun comes next, before the model has written that noun. We call this <em>look-ahead grounding</em>.</p>
-      <p>In the caption below, the two articles point to different objects: WISH's map for the first &ldquo;A&rdquo; lies on the woman and its map for the later &ldquo;a&rdquo; on the horse. TAM's maps for the articles are nearly empty, and DEX-AR's are spread across the image.</p>
+      <p>Function words, such as articles (&ldquo;a&rdquo;, &ldquo;the&rdquo;), prepositions (&ldquo;with&rdquo;, &ldquo;on&rdquo;) and pronouns (&ldquo;it&rdquo;), carry no visual content of their own. Yet when a model writes one, WISH's map already highlights the object whose noun comes next, before the model has written that noun. We call this <em>look-ahead grounding</em>.</p>
     </div>
-    <div class="ex-card la-card">
-      <div class="la-pick" role="tablist" aria-label="Pick an object" id="laPick"></div>
-      <p class="ex-caption" id="laCaption"></p>
-      <div class="la-grid" id="laGrid"></div>
-      <p class="ex-note">BakLLaVA's caption of a PASCAL VOC image. Top row: the article, explained before the noun is generated. Bottom row: the noun itself. Solid outline: the object the article introduces. Dashed outline: the other object.</p>
+    <div class="ex-card la-card la-walk" id="laWalk">
+      <div class="la-bar">
+        <ol class="mw-progress la-progress" id="laSteps">
+          <li><button type="button" class="la-step" data-step="1"><span>1</span>Caption</button></li>
+          <li><button type="button" class="la-step" data-step="2"><span>2</span>Function words</button></li>
+          <li><button type="button" class="la-step" data-step="3"><span>3</span>Objects</button></li>
+          <li><button type="button" class="la-step" data-step="4"><span>4</span>Look-ahead</button></li>
+          <li><button type="button" class="la-step" data-step="5"><span>5</span>Compare</button></li>
+        </ol>
+        <button type="button" class="button is-small is-rounded mw-play" id="laPlay"><span class="icon"><i class="fas fa-play"></i></span><span>Play</span></button>
+      </div>
+      <p class="la-say" id="laText" aria-live="polite"></p>
+      <div class="la-stage">
+        <div class="la-layer show" data-layer="story">
+          <div class="la-story" id="laStory">
+            <div class="la-imgbox" id="laImgBox">
+              <canvas id="laImg" aria-label="Image"></canvas>
+              <canvas id="laMap0" class="la-map" aria-hidden="true"></canvas>
+              <canvas id="laMap1" class="la-map" aria-hidden="true"></canvas>
+              <svg class="la-mask" id="laMask" aria-hidden="true"></svg>
+              <span class="la-maptag" id="laMapTag"></span>
+            </div>
+            <div class="la-right">
+              <div class="la-prompt" id="laPrompt"><i class="fas fa-user" aria-hidden="true"></i><span>Caption this image.</span></div>
+              <div class="la-vlm" id="laVlm"><b>VLM</b><small>BakLLaVA</small></div>
+              <p class="la-sentence" id="laSentence"></p>
+            </div>
+            <svg class="la-links" id="laLinks" aria-hidden="true"></svg>
+          </div>
+        </div>
+        <div class="la-layer" data-layer="compare">
+          <div class="la-compare">
+            <div class="la-pick" role="tablist" aria-label="Pick an object" id="laPick"></div>
+            <p class="ex-caption" id="laCaption"></p>
+            <div class="la-grid" id="laGrid"></div>
+            <p class="ex-note">Top row: the article, before its noun is written. Bottom row: the noun. Solid outline: the object the article introduces. Dashed: the other object. BakLLaVA, PASCAL VOC.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
