@@ -79,6 +79,11 @@
 <section class="section pt-0">
   <div class="container is-max-desktop">
     <p class="tldr"><strong>TL;DR</strong> WISH explains each word a vision-language model generates. It ranks every attention head by how much blocking the head's view of the image would lower the word's logit, keeps the top heads and builds the heatmap from them only. Its maps also show that models look at an object while writing the article that introduces it.</p>
+    <div class="try-it">
+      <pre><code>pip install "wish-vlm[demo]"
+wish-demo --model llava-hf/llava-1.5-7b-hf</code></pre>
+      <p>See the <a href="https://github.com/Karim-Wahba/WISH">code</a> for the supported models and the Python API.</p>
+    </div>
   </div>
 </section>
 
