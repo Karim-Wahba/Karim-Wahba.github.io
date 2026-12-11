@@ -26,7 +26,6 @@ body { font-family: 'Noto Sans', sans-serif; color: var(--ink); background: #fff
 .author-block { display: inline-block; margin: 0 0.35rem; }
 .publication-links { margin-top: 1.25rem; }
 .link-block { display: inline-block; margin: 0.2rem 0.15rem; }
-.is-static-soon { opacity: 0.55; cursor: default; pointer-events: none; }
 
 .tldr { font-size: 1.1rem; background: var(--alt-bg); border-left: 4px solid var(--accent); padding: 0.9rem 1.1rem;
   border-radius: 4px; margin-bottom: 1.5rem; }
