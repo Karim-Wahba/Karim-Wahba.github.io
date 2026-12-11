@@ -29,6 +29,9 @@ body { font-family: 'Noto Sans', sans-serif; color: var(--ink); background: #fff
 
 .tldr { font-size: 1.1rem; background: var(--alt-bg); border-left: 4px solid var(--accent); padding: 0.9rem 1.1rem;
   border-radius: 4px; margin-bottom: 1.5rem; }
+.try-it pre { background: var(--card-bg); border: 1px solid var(--line); border-radius: 6px; padding: 0.8rem 1rem;
+  font-size: 0.9rem; white-space: pre; overflow-x: auto; }
+.try-it p { font-size: 0.92rem; color: var(--muted); margin-top: 0.5rem; }
 .section-alt { background: var(--alt-bg); }
 .figure { margin: 1.5rem 0; }
 .figure img { width: 100%; height: auto; display: block; }
